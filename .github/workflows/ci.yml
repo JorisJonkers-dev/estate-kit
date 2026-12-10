@@ -154,10 +154,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
-        with:
-          token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
-          require-package-proxy: true
       - name: Test the checks with branch coverage
         run: |
           set -euo pipefail
@@ -241,9 +237,6 @@ jobs:
         *.epub
         *.djvu
         HANDOFF.md
-      package-proxy-guard: enforce
-    secrets:
-      PACKAGES_PROXY_TOKEN: ${{ secrets.PACKAGES_PROXY_TOKEN }}
 
   # AGENTS.md: a conventional-commit title, and no agent attribution anywhere.
   pr-title:
